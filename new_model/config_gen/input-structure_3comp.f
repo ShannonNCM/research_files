@@ -1,19 +1,19 @@
-      IMPLICIT DOUBLE PRECISION (A-H,O-Z)
-      PARAMETER (natom_mx=10000000)
-      PARAMETER (natom_init=4)
-      DIMENSION qx(natom_mx),qy(natom_mx),qz(natom_mx)
-      DIMENSION ntype(natom_mx)
+      IMPLICIT DOUBLE PRECISION (A-H,O-Z) !all variables starting with A-H or O-Z are double precision the rest are integers
+      PARAMETER (natom_mx=10000000) !maximum number of atoms
+      PARAMETER (natom_init=4) !number of atoms in the unit cell
+      DIMENSION qx(natom_mx),qy(natom_mx),qz(natom_mx) !array to store coordinates
+      DIMENSION ntype(natom_mx) !array to store atom types
 c
-      DIMENSION rnd(natom_mx)
-      DIMENSION num_P(natom_mx)
-      DIMENSION x_init(natom_init)
+      DIMENSION rnd(natom_mx) !random number for each atom
+      !DIMENSION num_P(natom_mx) !unused array (this seems to not be used later in the code, voy a revisar)
+      DIMENSION x_init(natom_init) !initial unit cell coordinates
       DIMENSION y_init(natom_init)
       DIMENSION z_init(natom_init)
 c
 c      integer i, seedsize
       integer seedsize
       integer i ! esto lo agregue yo
-      character(len=32) :: arg ! esto lo agregue yo
+      character(len=32) :: arg1, arg2, arg3 ! esto lo agregue yo
       integer total, numB, numSi, tag
       integer,allocatable:: seed(:)
 
@@ -27,33 +27,41 @@ c---- lattice constant of unitcell
 
 c---- magnifiation of cell size
 c      i = 1
-      call get_command_argument(1,arg)
-      read(arg,*) i
+      call get_command_argument(1,arg1)
+      read(arg1,*) i !reads the first command-line argument (supercell size multiplier) -> if i=3 then it creates a 3x3x3 supercell
+      !reading the ratios
+      call get_command_argument(2,arg2)
+      read(arg2,*) ratioB
+      call get_command_argument(3,arg3)
+      read(arg3,*) ratioSi
 c--------------------------------------------
-
+!set-up for the supercell, all dimensions use the same multiplier
       ii0 = i
       jj0 = int(1.0*i)
       kk0 = int(1.0*i)
 c
-      ax = aaa
+      ax = aaa !for the cubic unit cell size (maybe bcc iron with a defined before)
       ay = aaa
       az = aaa
 c
-      hlx = ax*dble(ii0)
+      hlx = ax*dble(ii0) !dble converts numerical to double precision 
       hly = ay*dble(jj0)
       hlz = az*dble(kk0)
 c
-      natom = ii0*jj0*kk0*natom_init
+      natom = ii0*jj0*kk0*natom_init !total atoms = number of unt cells * atoms per unit cell
 
 c-----   Setting (2) : ATOMIC RATIO  -----
-      ratioB =  0.15d0
-      ratioSi = 0.04d0
+!% of each elemnt in the supercell
+      !ratioB =  0.15d0
+      !ratioSi = 0.04d0
 c-----------------------------------------------
 
-      nB = int(ratioB*natom)
-      nSi = int(ratioSi*natom)
-      space = 10d0
+      nB = int(ratioB*natom) !number of B atoms
+      nSi = int(ratioSi*natom) !number of Si atoms
+      space = 10d0 !
 c
+c ---- writes lammps format data file with:
+c      atom count, number of atoms types, simulation box boundaries (centered at origin), atomic masses for each type
       write(nfile,*) 'Position data'
       write(nfile,*) ''
       write(nfile,*) natom,'atoms'
@@ -76,14 +84,14 @@ c with pbc along x
       write(nfile,*) ''
 c
 c reading the initial data of position
-      open(10, file='unitcell.dat', status='old')
+      open(10, file='unitcell.dat', status='old') !reads the coordinates of the atoms in the unit cell from the 'unitcell' file
       do i=1,natom_init
         read(10,*) x_init(i),y_init(i),z_init(i)
       end do
       close(10)
 
 c chosing site numbers where type2 atoms are placed
-      call random_seed(size=seedsize)
+      call random_seed(size=seedsize) !initiallize random number generator
       allocate(seed(seedsize)) 
 c
 100   continue
@@ -141,6 +149,7 @@ c
 c
 120   continue
 c
+!building the supercell
       n=0
       do ii=1, ii0
          do jj=1, jj0
