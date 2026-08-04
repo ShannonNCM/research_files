@@ -44,7 +44,7 @@ num_atoms = sum(atom_counts)
 cutoff = 1.0
 
 # Number of structures to generate
-nstr = 50
+nstr = 2
 
 # Pre-relaxation settings using ASE (FIRE)
 nstep = 10                 # Maximum number of steps; avoid full relaxation
@@ -58,7 +58,7 @@ fire_maxstep = 0.05        # Maximum atomic displacement per step [Angstrom]
 # =============================================================================
 
 FOUNDATION_MODEL = "medium-mpa-0"
-OUTPUT_FILE = "random_structure.xyz"
+OUTPUT_FILE = "random_structure2.xyz"
 RANDOM_SEED = 20260803
 
 MAX_POSITION_TRIALS = 20_000
