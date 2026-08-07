@@ -45,7 +45,7 @@ num_atoms = sum(atom_counts)
 cutoff = 1.0
 
 # Number of structures to generate
-nstr = 10
+nstr = 5
 
 # Pre-relaxation settings using ASE (FIRE)
 nstep = 10                 # Maximum number of steps; avoid full relaxation
