@@ -32,7 +32,8 @@ except ImportError as exc:
 # =============================================================================
 
 # Cubic cell length [Angstrom]
-alat = 8.0
+#alat = 8.0
+alat = 2.856*3
 
 # Atomic species and numbers of atoms
 atom_types = ["Fe", "B", "Si"]
@@ -44,7 +45,7 @@ num_atoms = sum(atom_counts)
 cutoff = 1.0
 
 # Number of structures to generate
-nstr = 2
+nstr = 10
 
 # Pre-relaxation settings using ASE (FIRE)
 nstep = 10                 # Maximum number of steps; avoid full relaxation
@@ -52,13 +53,16 @@ fmax = 0.8                 # Loose convergence threshold [eV/Angstrom]
 fire_dt = 0.05             # FIRE update parameter, not physical MD time
 fire_maxstep = 0.05        # Maximum atomic displacement per step [Angstrom]
 
+#nombre del archivo de salida
+file_name = f'Fe{atom_counts[0]}B{atom_counts[1]}Si{atom_counts[2]}'
+
 
 # =============================================================================
 # Internal settings (normally no need to edit)
 # =============================================================================
 
 FOUNDATION_MODEL = "medium-mpa-0"
-OUTPUT_FILE = "random_structure2.xyz"
+OUTPUT_FILE = f"{file_name}.xyz"
 RANDOM_SEED = 20260803
 
 MAX_POSITION_TRIALS = 20_000
@@ -243,7 +247,7 @@ def add_metadata(
             "initial_fmax_eV_A": result["initial_fmax"],
             "final_fmax_eV_A": result["final_fmax"],
             "mace_energy_eV": result["energy"],
-            'config_type': atoms.get_chemical_formula(), #esto loa grege yo para ver que onda
+            'config_type': atoms.get_chemical_formula(), #esto loa grege yo para tener el nombre de la estructura
         }
     )
 
