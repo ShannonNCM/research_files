@@ -37,7 +37,7 @@ alat = 2.856*3
 
 # Atomic species and numbers of atoms
 atom_types = ["Fe", "B", "Si"]
-atom_counts = [8, 4, 4]
+atom_counts = [24, 6, 6]
 num_atoms = sum(atom_counts)
 
 # Treat cutoff as an atomic radius [Angstrom]. In the initial structure,
