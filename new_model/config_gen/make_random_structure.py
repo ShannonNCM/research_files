@@ -37,7 +37,7 @@ alat = 2.856*3
 
 # Atomic species and numbers of atoms
 atom_types = ["Fe", "B", "Si"]
-atom_counts = [24, 6, 6]
+atom_counts = [24, 10, 6]
 num_atoms = sum(atom_counts)
 
 # Treat cutoff as an atomic radius [Angstrom]. In the initial structure,
@@ -45,7 +45,7 @@ num_atoms = sum(atom_counts)
 cutoff = 1.0
 
 # Number of structures to generate
-nstr = 2
+nstr = 10
 
 # Pre-relaxation settings using ASE (FIRE)
 nstep = 10                 # Maximum number of steps; avoid full relaxation

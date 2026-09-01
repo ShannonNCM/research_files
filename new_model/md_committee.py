@@ -36,17 +36,12 @@ e_threshold = 2*e_rmse/1000 #eV/atom
 f_threshold = 2*f_rmse/1000 #eV/angstrom/atom
 
 #setting up the models for the MACE calculator
-'''path = 'model_Fe_Si_B_260311/freeze_training/'
+path = 'model_Fe_Si_B_260311/freeze_training/'
 models = ['model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
                'model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_345/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_345.model',
                'model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_567/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_567.model']
-mace_calc = MACECalculator(model_paths=models, device='cuda')'''
+mace_calc = MACECalculator(model_paths=models, device='cuda')
 
-model_paths = [
-    'model_Fe_Si_B_260311/fine_tuning/matpes_0.0001_40_10_rnd_e/model_rnd_e_matpes_lr0.0001_40_10.model', 
-    'model_Fe_Si_B_260311/fine_tuning/matpes_0.0001_60_10_rnd_e/model_rnd_e_matpes_lr0.0001_60_10.model'
-]
-mace_calc = MACECalculator(model_paths=model_paths, device='cpu')
 
 ##########################################
 #   MD CALCULATION
@@ -54,7 +49,7 @@ mace_calc = MACECalculator(model_paths=model_paths, device='cpu')
 for file_str in glob.glob('config_gen/*.xyz'):
     structure_filedir = file_str.replace('config_gen/', '')
     structure_name = structure_filedir.replace('.xyz', '')
-    folder_path = f'md_res/{structure_name}'
+    folder_path = f'MD_res/{structure_name}'
     vasp_folder = f'{folder_path}/vasp_inputs'
 
     os.makedirs(folder_path, exist_ok=True)
