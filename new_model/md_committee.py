@@ -47,8 +47,8 @@ mace_calc = MACECalculator(model_paths=models, device='cuda')
 #   MD CALCULATION
 ##########################################
 for file_str in glob.glob('config_gen/*.xyz'):
-    structure_filedir = file_str.replace('config_gen/', '')
-    structure_name = structure_filedir.replace('.xyz', '')
+    file_str = file_str.replace('\\', '/')
+    structure_name = os.path.basename(file_str).replace('.xyz','')
     folder_path = f'MD_res/{structure_name}'
     vasp_folder = f'{folder_path}/vasp_inputs'
 
@@ -60,7 +60,7 @@ for file_str in glob.glob('config_gen/*.xyz'):
     # Define your range boundaries
     t_start = 300
     t_final = 3000
-    total_md_steps = 4500
+    total_md_steps = 3500
 
     md_data = []
 
@@ -84,7 +84,7 @@ for file_str in glob.glob('config_gen/*.xyz'):
 
         # Initialize the thermostat at 300 K initially
         timestep_fs = 0.5*units.fs
-        dyn = Langevin(init_config, timestep=timestep_fs, temperature_K=t_start, friction=0.07/units.fs)
+        dyn = Langevin(init_config, timestep=timestep_fs, temperature_K=t_start, friction=0.05/units.fs)
 
         def update_temp():
             current_step = dyn.get_number_of_steps()
@@ -92,7 +92,7 @@ for file_str in glob.glob('config_gen/*.xyz'):
             dyn.set_temperature(temperature_K=t_current)
             #actual temperature
             actual_temp = dyn.atoms.get_temperature()
-            print(f'step {current_step} | Taget temp {t_current:1f} | Real temp {actual_temp:1f}')
+            print(f'step {current_step} | Target temp {t_current:1f} | Real temp {actual_temp:1f}')
         
         def step_generation():
             #to include the temperature:
@@ -137,8 +137,8 @@ for file_str in glob.glob('config_gen/*.xyz'):
             dyn.atoms.write(traj_filename, append=True, write_results=False)
 
         dyn.attach(update_temp, interval=1)
-        dyn.attach(step_generation, interval=90)
+        dyn.attach(step_generation, interval=70)
         dyn.run(total_md_steps)
 
-    df_md = pd.DataFrame(md_data) #esto creo que deberia quitarlo porque aca siento que no me sirve :c
+    df_md = pd.DataFrame(md_data)
     df_md.to_csv(f'{folder_path}/{structure_name}_md.csv', index=False)
