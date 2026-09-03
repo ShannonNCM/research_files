@@ -46,7 +46,7 @@ mace_calc = MACECalculator(model_paths=models, device='cuda')
 ##########################################
 #   MD CALCULATION
 ##########################################
-for file_str in glob.glob('config_gen/*.xyz'):
+for file_str in glob.glob('config_gen/second_batch/*.xyz'):
     file_str = file_str.replace('\\', '/')
     structure_name = os.path.basename(file_str).replace('.xyz','')
     folder_path = f'MD_res/{structure_name}'
