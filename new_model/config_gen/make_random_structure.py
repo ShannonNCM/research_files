@@ -33,11 +33,11 @@ except ImportError as exc:
 
 # Cubic cell length [Angstrom]
 #alat = 8.0
-alat = 8.45
+alat = 8.32
 
 # Atomic species and numbers of atoms
 atom_types = ["Fe", "B", "Si"]
-atom_counts = [34, 10, 10]
+atom_counts = [42, 6, 6]
 num_atoms = sum(atom_counts)
 
 # Treat cutoff as an atomic radius [Angstrom]. In the initial structure,
@@ -54,7 +54,7 @@ fire_dt = 0.05             # FIRE update parameter, not physical MD time
 fire_maxstep = 0.05        # Maximum atomic displacement per step [Angstrom]
 
 #nombre del archivo de salida
-file_name = f'second_batch/Fe{atom_counts[0]}B{atom_counts[1]}Si{atom_counts[2]}'
+file_name = f'fourth_batch/Fe{atom_counts[0]}B{atom_counts[1]}Si{atom_counts[2]}'
 
 
 # =============================================================================
