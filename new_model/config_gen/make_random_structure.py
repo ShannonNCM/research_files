@@ -33,7 +33,7 @@ except ImportError as exc:
 
 # Cubic cell length [Angstrom]
 #alat = 8.0
-alat = 8.32
+alat = 9.15
 
 # Atomic species and numbers of atoms
 atom_types = ["Fe", "B", "Si"]
