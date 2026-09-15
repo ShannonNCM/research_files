@@ -16,7 +16,7 @@ from IPython.display import display, Markdown
 import functions as f #import functions used in this notebook
 
 #epoch_values = [1,2]
-epoch_values = list(range(40, 301, 20))
+epoch_values = list(range(300, 501, 20))
 
 for epochs in epoch_values:
     ###############################################################
