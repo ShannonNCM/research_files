@@ -18,4 +18,3 @@ optimizer: adam
 lr: 0.0001
 device: cpu
 seed: 345
-swa: true
