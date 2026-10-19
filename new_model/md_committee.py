@@ -134,6 +134,8 @@ for file_str in glob.glob('config_gen/fifth_batch/*.xyz'):
             'max_force_std': max_force_std})
 
             #to save every interval
+            dyn.atoms.info['md_step'] = dyn.get_number_of_steps()
+            dyn.atoms.info['temperature'] = dyn.atoms.get_temperature()
             dyn.atoms.write(traj_filename, append=True, write_results=False)
 
         dyn.attach(update_temp, interval=1)
