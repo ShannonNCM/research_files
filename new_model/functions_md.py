@@ -30,6 +30,8 @@ def select_frames(cvs_file):
 def extract_vasp(df, trajectory_file, batch, struct_name):
     for idx, step in df[['structure_idx', 'step']].itertuples(index=False):
         traj_file_str = f'MD_res/{batch}_batch/{struct_name}/{struct_name}_{idx}_traj.xyz'
+        vasp_struct_folder = f'MD_res/{batch}_batch/{struct_name}/vasp_check'
+        os.makedirs(vasp_struct_folder, exist_ok=True)
         
         #este seria el ciclo para buscar el archivo traj
         for file_str in glob.glob(trajectory_file):
@@ -38,7 +40,7 @@ def extract_vasp(df, trajectory_file, batch, struct_name):
 
                 for atoms in frames:
                     if atoms.info.get('md_step') == step:
-                        atoms.write(f'MD_res/vasp_check/POSCAR_{struct_name}_{idx}_{step}', format='vasp', sort=True) #estoy pensando en cambiar el nombre de esto para guardarlo en el folder de cada estructura
+                        atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp', sort=True)
 
 
 
