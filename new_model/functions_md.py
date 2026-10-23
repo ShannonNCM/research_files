@@ -21,7 +21,7 @@ def select_frames(cvs_file):
     res_df = pd.read_csv(cvs_file)
     e_threshold = res_df['energy_std'].quantile(0.95)
     f_threshold = res_df['max_force_std'].quantile(0.95)
-    candidates = res_df[(res_df['energy_std']> e_threshold) | (res_df['max_force_std']> f_threshold)].sort_values(['energy_std','max_force_std'], ascending=False)
+    candidates = res_df[(res_df['energy_std']> e_threshold) | (res_df['max_force_std']> f_threshold)]#.sort_values(['energy_std','max_force_std'], ascending=False)
     #candidates.sort_values(['energy_std','max_force_std'], ascending=False)
     #first_five = candidates.head(5)
     return candidates
