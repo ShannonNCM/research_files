@@ -100,6 +100,7 @@ for file_str in glob.glob('config_gen/third_batch/*.xyz'):
             t_current = t_start + (t_final - t_start)*(current_step/total_md_steps)
 
             #calculos para la energia
+            mean_toten = dyn.atoms.calc.results['energy']
             tot_energies = dyn.atoms.calc.results['energies']
             #tot_energies = dyn.atoms.calc.results('energies') esto no funciona
             energy_atom = tot_energies/n_atoms 
@@ -124,7 +125,8 @@ for file_str in glob.glob('config_gen/third_batch/*.xyz'):
             'step':dyn.get_number_of_steps(), 
             'time_fs':dyn.get_number_of_steps()*timestep_fs, 
             'target_temp': t_current,
-            'temperature':dyn.atoms.get_temperature(), 
+            'temperature':dyn.atoms.get_temperature(),
+            'mean_totenergy':mean_toten,
             'mace_e_1_atom':energy_atom[0], 
             'mace_e_2_atom':energy_atom[1], 
             'mace_e_3_atom':energy_atom[2], 
@@ -136,6 +138,11 @@ for file_str in glob.glob('config_gen/third_batch/*.xyz'):
             #to save every interval
             dyn.atoms.info['md_step'] = dyn.get_number_of_steps()
             dyn.atoms.info['temperature'] = dyn.atoms.get_temperature()
+            dyn.atoms.info['mean_mace_energy_eV'] = mean_toten
+            dyn.atoms.info['mace_e1_eV'] = tot_energies[0]
+            dyn.atoms.info['mace_e2_eV'] = tot_energies[1]
+            dyn.atoms.info['mace_e3_eV'] = tot_energies[2]
+
             dyn.atoms.write(traj_filename, append=True, write_results=False)
 
         dyn.attach(update_temp, interval=1)
