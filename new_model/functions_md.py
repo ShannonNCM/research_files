@@ -40,8 +40,10 @@ def extract_vasp(df, trajectory_file, batch, struct_name):
 
                 for atoms in frames:
                     if atoms.info.get('md_step') == step:
-                        atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp', sort=True)
-
+                        symbols = atoms.get_chemical_symbols()
+                        order = sorted(range(len(symbols)), key = lambda i: ['Fe', 'B', 'Si'].index(symbols[i]))
+                        atoms = atoms[order]
+                        atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp')
 
 
 ##  ______________________________________________________________________________________________________________
