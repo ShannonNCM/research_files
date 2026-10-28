@@ -76,14 +76,20 @@ def vasp_mace_comparison(outcar_files, traj_files):
                         md_step = atoms.info['md_step']
                         
                         if md_step == step:
+                            num_atoms = len(atoms)
                             mean_mace_e = atoms.info['mean_mace_energy_eV']
                             mace_e1_eV = atoms.info['mace_e1_eV']
                             mace_e2_eV = atoms.info['mace_e2_eV']
                             mace_e3_eV = atoms.info['mace_e3_eV']
                             traj_step = atoms.info['md_step']
-                            num_atoms = len(atoms)
+                            #energies per atom
+                            vasp_energy_meV_atom = (vasp_energy/num_atoms)*1000
+                            mean_mace_e_meV_atom = (mean_mace_e/num_atoms)*1000
+                            mace_e1_meV_atom = (mace_e1_eV/num_atoms)*1000
+                            mace_e2_meV_atom = (mace_e2_eV/num_atoms)*1000
+                            mace_e3_meV_atom = (mace_e3_eV/num_atoms)*1000
 
-        vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'traj_step':traj_step, 'num_atoms': num_atoms})
+        vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'vasp_e_meV_atom':vasp_energy_meV_atom, 'mean_mace_e_meV_atom':mean_mace_e_meV_atom, 'mace_e1_meV_atom':mace_e1_meV_atom, 'mace_e2_meV_atom':mace_e2_meV_atom, 'mace_e3_meV_atom':mace_e3_meV_atom, 'traj_step':traj_step, 'num_atoms': num_atoms})
         
     res_df = pd.DataFrame(vasp_res)
     #res_df['error'] = res_df['vasp_energy']-res_df['mean_mace_e_eV']
