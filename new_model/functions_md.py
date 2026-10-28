@@ -9,6 +9,7 @@ import os
 import sys
 import re
 import glob
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 #ase libraries
 from ase.io import read, write, iread
 from ase import Atoms
@@ -96,6 +97,21 @@ def vasp_mace_comparison(outcar_files, traj_files):
         
     return res_df
 
+
+def vasp_mace_rmse(df):
+    #results = []
+    mean_mace_rsme = np.sqrt(mean_squared_error(df['vasp_energy'],df['mean_mace_e_eV']))
+    mace1_rmse = np.sqrt(mean_squared_error(df['vasp_energy'],df['mace_e1_eV']))
+    mace2_rmse = np.sqrt(mean_squared_error(df['vasp_energy'],df['mace_e2_eV']))
+    mace3_rmse = np.sqrt(mean_squared_error(df['vasp_energy'],df['mace_e3_eV']))
+    mace_mean_atom_rmse = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mean_mace_e_meV_atom']))
+    mace1_rsme_atom = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mace_e1_meV_atom']))
+    mace2_rsme_atom = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mace_e2_meV_atom']))
+    mace3_rsme_atom = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mace_e3_meV_atom']))
+
+    res = pd.DataFrame({'Model': ['mean_mace', 'mace1', 'mace2', 'mace3'],'rmse_eV': [mean_mace_rsme, mace1_rmse, mace2_rmse, mace3_rmse], 'rmse_meV_atom': [mace_mean_atom_rmse, mace1_rsme_atom, mace2_rsme_atom, mace3_rsme_atom]})
+
+    return res
 
 ##  ______________________________________________________________________________________________________________
 ##  Funciones que use para poder revisar el comportamiento de la temperatura a la hora de hacer los calculos de MD
