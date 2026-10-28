@@ -10,7 +10,7 @@ import sys
 import re
 import glob
 #ase libraries
-from ase.io import read, write
+from ase.io import read, write, iread
 from ase import Atoms
 from mace.calculators import MACECalculator
 from tqdm import tqdm
@@ -44,6 +44,51 @@ def extract_vasp(df, trajectory_file, batch, struct_name):
                         order = sorted(range(len(symbols)), key = lambda i: ['Fe', 'B', 'Si'].index(symbols[i]))
                         atoms = atoms[order]
                         atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp')
+
+def vasp_mace_comparison(outcar_files, traj_files):
+    vasp_res = []
+    #lee los outcar
+    for file in glob.glob(outcar_files):
+        match = re.search(r'OUTCAR\.(.*?)_(\d+)_(\d+)$', file)
+        if not match:
+            continue
+        #if match:
+        struct_name, traj_idx, step = match.groups()
+        step = int(step)
+
+        atoms = read(file)
+        vasp_energy = atoms.get_potential_energy()
+        mean_mace_e = None
+        mace_e1_eV = None
+        mace_e2_eV = None
+        mace_e3_eV = None
+        num_atoms = None
+
+        #lee las archivos de las trajectories
+        for trajectory in glob.glob(traj_files):
+            match1 = re.search(r'/([^/]+)/(\1)_(\d+)_traj\.xyz$', trajectory)
+            if match1:
+                struct_traj = match1.group(1)
+                traj_index = match1.group(3)
+
+                if struct_traj == struct_name and traj_index == traj_idx:
+                    for atoms in iread(trajectory, ':'):
+                        md_step = atoms.info['md_step']
+                        
+                        if md_step == step:
+                            mean_mace_e = atoms.info['mean_mace_energy_eV']
+                            mace_e1_eV = atoms.info['mace_e1_eV']
+                            mace_e2_eV = atoms.info['mace_e2_eV']
+                            mace_e3_eV = atoms.info['mace_e3_eV']
+                            traj_step = atoms.info['md_step']
+                            num_atoms = len(atoms)
+
+        vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'traj_step':traj_step, 'num_atoms': num_atoms})
+        
+    res_df = pd.DataFrame(vasp_res)
+    #res_df['error'] = res_df['vasp_energy']-res_df['mean_mace_e_eV']
+        
+    return res_df
 
 
 ##  ______________________________________________________________________________________________________________
