@@ -46,6 +46,7 @@ def extract_vasp(df, trajectory_file, batch, struct_name):
                         atoms = atoms[order]
                         atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp')
 
+#para extraer la informacion de vasp y mace y poder compararla
 def vasp_mace_comparison(outcar_files, traj_files):
     vasp_res = []
     #lee los outcar

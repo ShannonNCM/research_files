@@ -130,7 +130,11 @@ for file_str in glob.glob('config_gen/third_batch/*.xyz'):
             'mace_e_1_atom':energy_atom[0], 
             'mace_e_2_atom':energy_atom[1], 
             'mace_e_3_atom':energy_atom[2], 
-            'energy_std':energy_atom_std, 
+            'energy_std':energy_atom_std,
+            'forces_eV_angs': forces,
+            'mace1_f_eV': forces[0],
+            'mace2_f_eV': forces[1],
+            'mace3_f_eV': forces[2],
             'forces_std':forces_std,
             'atom_force_mag_std':atom_force_mag_std,
             'max_force_std': max_force_std})
