@@ -59,7 +59,12 @@ def vasp_mace_comparison(outcar_files, traj_files):
         step = int(step)
 
         atoms = read(file)
+        #energy values
         vasp_energy = atoms.get_potential_energy()
+        #force
+        vasp_forces = atoms.get_forces()
+        vasp_forces_meV = atoms.get_forces()*1000
+        
         mean_mace_e = None
         mace_e1_eV = None
         mace_e2_eV = None
@@ -91,7 +96,25 @@ def vasp_mace_comparison(outcar_files, traj_files):
                             mace_e2_meV_atom = (mace_e2_eV/num_atoms)*1000
                             mace_e3_meV_atom = (mace_e3_eV/num_atoms)*1000
 
-        vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'vasp_e_meV_atom':vasp_energy_meV_atom, 'mean_mace_e_meV_atom':mean_mace_e_meV_atom, 'mace_e1_meV_atom':mace_e1_meV_atom, 'mace_e2_meV_atom':mace_e2_meV_atom, 'mace_e3_meV_atom':mace_e3_meV_atom, 'traj_step':traj_step, 'num_atoms': num_atoms})
+        #leer las fuerzas en el cvs
+        for cvs in glob.glob(cvs_file):
+            match2 = re.search(r'/([^/]+)/[^/]+$', cvs)
+            if match2:
+                struct_cvs = match2.group(1)
+                if struct_cvs == struct_name:
+                    cvs_df = pd.read_csv(cvs)
+                    #extraigo las fuerzas
+                    selected_row = cvs_df[(cvs_df['structure_idx'] == int(traj_idx)) & (cvs_df['step'] == int(step))]
+                    #forces_std = selected_row['forces_std'].iloc[0] #esto lo debo cambiar
+                    mace1_f_eV = selected_row['mace1_f_eV'].iloc[0]
+                    mace2_f_eV = selected_row['mace2_f_eV'].iloc[0]
+                    mace3_f_eV = selected_row['mace3_f_eV'].iloc[0]
+                    mace1_f_meV = selected_row['mace1_f_eV'].iloc[0]*1000
+                    mace2_f_meV = selected_row['mace2_f_eV'].iloc[0]*1000
+                    mace3_f_meV = selected_row['mace3_f_eV'].iloc[0]*1000
+                    cvs_mdstep = selected_row['step'].iloc[0]
+
+        vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'vasp_e_meV_atom':vasp_energy_meV_atom, 'mean_mace_e_meV_atom':mean_mace_e_meV_atom, 'mace_e1_meV_atom':mace_e1_meV_atom, 'mace_e2_meV_atom':mace_e2_meV_atom, 'mace_e3_meV_atom':mace_e3_meV_atom, 'vasp_f_atom_eV_ang':vasp_forces, 'vasp_f_atom_meV_ang':vasp_forces_meV, 'mace1_f_eV_ang':mace1_f_eV, 'mace2_f_eV_ang':mace2_f_eV, 'mace3_f_eV_ang':mace3_f_eV, 'mace1_f_meV_ang':mace1_f_meV, 'mace2_f_meV_ang':mace2_f_meV, 'mace3_f_meV_ang':mace3_f_meV, 'cvs_step':cvs_mdstep,'traj_step':traj_step, 'num_atoms': num_atoms})
         
     res_df = pd.DataFrame(vasp_res)
     #res_df['error'] = res_df['vasp_energy']-res_df['mean_mace_e_eV']
