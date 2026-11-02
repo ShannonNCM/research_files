@@ -15,6 +15,7 @@ from ase.io import read, write, iread
 from ase import Atoms
 from mace.calculators import MACECalculator
 from tqdm import tqdm
+import ast
 
 ##  Funciones que uso para poder extraer los percentiles para los calculos en VASP
 
@@ -47,7 +48,7 @@ def extract_vasp(df, trajectory_file, batch, struct_name):
                         atoms.write(f'{vasp_struct_folder}/POSCAR_{struct_name}_{idx}_{step}', format='vasp')
 
 #para extraer la informacion de vasp y mace y poder compararla
-def vasp_mace_comparison(outcar_files, traj_files):
+def vasp_mace_comparison(outcar_files, traj_files, cvs_file):
     vasp_res = []
     #lee los outcar
     for file in glob.glob(outcar_files):
@@ -109,9 +110,13 @@ def vasp_mace_comparison(outcar_files, traj_files):
                     mace1_f_eV = selected_row['mace1_f_eV'].iloc[0]
                     mace2_f_eV = selected_row['mace2_f_eV'].iloc[0]
                     mace3_f_eV = selected_row['mace3_f_eV'].iloc[0]
-                    mace1_f_meV = selected_row['mace1_f_eV'].iloc[0]*1000
-                    mace2_f_meV = selected_row['mace2_f_eV'].iloc[0]*1000
-                    mace3_f_meV = selected_row['mace3_f_eV'].iloc[0]*1000
+                    #mace1_f_meV = selected_row['mace1_f_eV'].iloc[0]*1000
+                    #mace2_f_meV = selected_row['mace2_f_eV'].iloc[0]*1000
+                    #mace3_f_meV = selected_row['mace3_f_eV'].iloc[0]*1000
+                    
+                    mace1_f_meV = np.fromstring(mace1_f_eV.replace('[', ' ').replace(']', ' '), sep=' ').reshape(-1, 3) * 1000
+                    mace2_f_meV = np.fromstring(mace2_f_eV.replace('[', ' ').replace(']', ' '), sep=' ').reshape(-1, 3) * 1000
+                    mace3_f_meV = np.fromstring(mace3_f_eV.replace('[', ' ').replace(']', ' '), sep=' ').reshape(-1, 3) * 1000
                     cvs_mdstep = selected_row['step'].iloc[0]
 
         vasp_res.append({'structure':struct_name, 'idx':traj_idx, 'step':step, 'vasp_energy': vasp_energy, 'mean_mace_e_eV': mean_mace_e, 'mace_e1_eV': mace_e1_eV, 'mace_e2_eV': mace_e2_eV, 'mace_e3_eV': mace_e3_eV, 'vasp_e_meV_atom':vasp_energy_meV_atom, 'mean_mace_e_meV_atom':mean_mace_e_meV_atom, 'mace_e1_meV_atom':mace_e1_meV_atom, 'mace_e2_meV_atom':mace_e2_meV_atom, 'mace_e3_meV_atom':mace_e3_meV_atom, 'vasp_f_atom_eV_ang':vasp_forces, 'vasp_f_atom_meV_ang':vasp_forces_meV, 'mace1_f_eV_ang':mace1_f_eV, 'mace2_f_eV_ang':mace2_f_eV, 'mace3_f_eV_ang':mace3_f_eV, 'mace1_f_meV_ang':mace1_f_meV, 'mace2_f_meV_ang':mace2_f_meV, 'mace3_f_meV_ang':mace3_f_meV, 'cvs_step':cvs_mdstep,'traj_step':traj_step, 'num_atoms': num_atoms})
@@ -121,6 +126,11 @@ def vasp_mace_comparison(outcar_files, traj_files):
         
     return res_df
 
+#funcion auxiliar para poder hacer los calculo de las fuerzas
+def forces_rmse(df, vasp_col, mace_col):
+    vasp = np.concatenate(df[vasp_col].values).flatten()
+    mace = np.concatenate(df[mace_col].values).flatten()
+    return np.sqrt(mean_squared_error(vasp, mace))
 
 def vasp_mace_rmse(df):
     #results = []
@@ -133,9 +143,15 @@ def vasp_mace_rmse(df):
     mace2_rsme_atom = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mace_e2_meV_atom']))
     mace3_rsme_atom = np.sqrt(mean_squared_error(df['vasp_e_meV_atom'],df['mace_e3_meV_atom']))
 
-    res = pd.DataFrame({'Model': ['mean_mace', 'mace1', 'mace2', 'mace3'],'rmse_eV': [mean_mace_rsme, mace1_rmse, mace2_rmse, mace3_rmse], 'rmse_meV_atom': [mace_mean_atom_rmse, mace1_rsme_atom, mace2_rsme_atom, mace3_rsme_atom]})
+    #rsme de las fuerzas
+    mace1_f_rmse_atom = forces_rmse(df, 'vasp_f_atom_meV_ang', 'mace1_f_meV_ang')
+    mace2_f_rmse_atom = forces_rmse(df, 'vasp_f_atom_meV_ang', 'mace2_f_meV_ang')
+    mace3_f_rmse_atom = forces_rmse(df, 'vasp_f_atom_meV_ang', 'mace3_f_meV_ang')
 
-    return res
+    res_e = pd.DataFrame({'Model': ['mean_mace', 'mace1', 'mace2', 'mace3'],'rmse_eV': [mean_mace_rsme, mace1_rmse, mace2_rmse, mace3_rmse], 'rmse_meV_atom': [mace_mean_atom_rmse, mace1_rsme_atom, mace2_rsme_atom, mace3_rsme_atom]})
+    res_f = pd.DataFrame({'Model': ['mace1', 'mace2', 'mace3'], 'rmse_f_meV/angs': [mace1_f_rmse_atom, mace2_f_rmse_atom, mace3_f_rmse_atom]})
+
+    return res_e, res_f
 
 ##  ______________________________________________________________________________________________________________
 ##  Funciones que use para poder revisar el comportamiento de la temperatura a la hora de hacer los calculos de MD
