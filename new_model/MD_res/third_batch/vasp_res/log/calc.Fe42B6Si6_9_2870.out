@@ -1,0 +1,106 @@
+ running on   48 total cores
+ distrk:  each k-point on   48 cores,    1 groups
+ distr:  one band on    1 cores,   48 groups
+ vasp.6.2.0 18Jan21 (build Aug 04 2022 16:40:57) complex                        
+  
+ POSCAR found type information on POSCAR FeB Si
+ POSCAR found :  3 types and      54 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     For optimal performance we recommend to set                             |
+|       NCORE = 2 up to number-of-cores-per-socket                            |
+|     NCORE specifies how many cores store one orbital (NPAR=cpu/NCORE).      |
+|     This setting can greatly improve the performance of VASP for DFT.       |
+|     The default, NCORE=1 might be grossly inefficient on modern             |
+|     multi-core architectures or massively parallel machines. Do your        |
+|     own testing! More info at https://www.vasp.at/wiki/index.php/NCORE      |
+|     Unfortunately you need to use the default for GW and RPA                |
+|     calculations (for HF NCORE is supported but not extensively tested      |
+|     yet).                                                                   |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for Pade appr. of Perdew
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     The requested file  could not be found or opened for reading            |
+|     k-point information. Automatic k-point generation is used as a          |
+|     fallback, which may lead to unwanted results.                           |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ...
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.239706124082E+04    0.23971E+04   -0.11056E+05 48384   0.952E+02
+DAV:   2    -0.249446788091E+03   -0.26465E+04   -0.24438E+04 48384   0.266E+02
+DAV:   3    -0.447525188979E+03   -0.19808E+03   -0.17664E+03 55296   0.932E+01
+DAV:   4    -0.452865956971E+03   -0.53408E+01   -0.53043E+01 55152   0.165E+01
+DAV:   5    -0.452968207612E+03   -0.10225E+00   -0.10222E+00 55488   0.186E+00    0.843E+01
+DAV:   6    -0.537153331270E+03   -0.84185E+02   -0.43464E+02 62208   0.122E+02    0.170E+02
+DAV:   7    -0.464098769053E+03    0.73055E+02   -0.60428E+02 58752   0.127E+02    0.107E+02
+DAV:   8    -0.442904157116E+03    0.21195E+02   -0.36830E+02 69552   0.936E+01    0.986E+01
+DAV:   9    -0.409234026963E+03    0.33670E+02   -0.24238E+02 64656   0.705E+01    0.607E+01
+DAV:  10    -0.422938188644E+03   -0.13704E+02   -0.16754E+02 65568   0.555E+01    0.711E+01
+DAV:  11    -0.397430827245E+03    0.25507E+02   -0.83245E+01 55296   0.390E+01    0.269E+01
+DAV:  12    -0.401437551776E+03   -0.40067E+01   -0.30130E+01 63792   0.237E+01    0.344E+01
+DAV:  13    -0.398004687106E+03    0.34329E+01   -0.22671E+01 57696   0.164E+01    0.162E+01
+DAV:  14    -0.398618986492E+03   -0.61430E+00   -0.65703E+00 62880   0.993E+00    0.166E+01
+DAV:  15    -0.399061420121E+03   -0.44243E+00   -0.51581E+00 63936   0.801E+00    0.135E+01
+DAV:  16    -0.399064828811E+03   -0.34087E-02   -0.34280E+00 58992   0.722E+00    0.115E+01
+DAV:  17    -0.399964760229E+03   -0.89993E+00   -0.40903E+00 61536   0.791E+00    0.133E+01
+DAV:  18    -0.399617258168E+03    0.34750E+00   -0.31295E+00 60144   0.797E+00    0.678E+00
+DAV:  19    -0.400117979921E+03   -0.50072E+00   -0.21610E+00 68688   0.699E+00    0.103E+01
+DAV:  20    -0.399789563495E+03    0.32842E+00   -0.19355E+00 58896   0.657E+00    0.493E+00
+DAV:  21    -0.399843050004E+03   -0.53487E-01   -0.68597E-01 68064   0.378E+00    0.480E+00
+DAV:  22    -0.399899815581E+03   -0.56766E-01   -0.73319E-01 60192   0.348E+00    0.443E+00
+DAV:  23    -0.399850498020E+03    0.49318E-01   -0.22178E-01 63120   0.263E+00    0.231E+00
+DAV:  24    -0.399900136798E+03   -0.49639E-01   -0.14912E-01 70560   0.195E+00    0.310E+00
+DAV:  25    -0.399875685162E+03    0.24452E-01   -0.10154E-01 58896   0.189E+00    0.170E+00
+DAV:  26    -0.399899692848E+03   -0.24008E-01   -0.72194E-02 66144   0.159E+00    0.234E+00
+DAV:  27    -0.399881629991E+03    0.18063E-01   -0.50132E-02 58704   0.147E+00    0.110E+00
+DAV:  28    -0.399888602781E+03   -0.69728E-02   -0.27222E-02 67392   0.986E-01    0.141E+00
+DAV:  29    -0.399881976854E+03    0.66259E-02   -0.17157E-02 58896   0.825E-01    0.596E-01
+DAV:  30    -0.399885086522E+03   -0.31097E-02   -0.99066E-03 68496   0.574E-01    0.843E-01
+DAV:  31    -0.399882696209E+03    0.23903E-02   -0.78316E-03 58896   0.512E-01    0.334E-01
+DAV:  32    -0.399883034110E+03   -0.33790E-03   -0.29334E-03 67344   0.320E-01    0.371E-01
+DAV:  33    -0.399882621908E+03    0.41220E-03   -0.16895E-03 59568   0.237E-01    0.168E-01
+DAV:  34    -0.399882645884E+03   -0.23976E-04   -0.67257E-04 62208   0.161E-01    0.155E-01
+DAV:  35    -0.399882591216E+03    0.54668E-04   -0.32946E-04 59136   0.106E-01    0.804E-02
+DAV:  36    -0.399882581490E+03    0.97253E-05   -0.14675E-04 58752   0.769E-02    0.593E-02
+DAV:  37    -0.399882578224E+03    0.32666E-05   -0.56196E-05 61632   0.438E-02    0.398E-02
+DAV:  38    -0.399882573916E+03    0.43076E-05   -0.27598E-05 58752   0.327E-02    0.225E-02
+DAV:  39    -0.399882575834E+03   -0.19179E-05   -0.10677E-05 56016   0.185E-02    0.214E-02
+DAV:  40    -0.399882574556E+03    0.12781E-05   -0.66870E-06 42480   0.168E-02    0.118E-02
+DAV:  41    -0.399882574783E+03   -0.22667E-06   -0.24566E-06 33888   0.910E-03
+   1 F= -.39988257E+03 E0= -.39984903E+03  d E =-.670964E-01  mag=    82.4435
+ writing wavefunctions

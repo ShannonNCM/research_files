@@ -1,0 +1,110 @@
+ running on   48 total cores
+ distrk:  each k-point on   48 cores,    1 groups
+ distr:  one band on    1 cores,   48 groups
+ vasp.6.2.0 18Jan21 (build Aug 04 2022 16:40:57) complex                        
+  
+ POSCAR found type information on POSCAR FeB Si
+ POSCAR found :  3 types and      54 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     For optimal performance we recommend to set                             |
+|       NCORE = 2 up to number-of-cores-per-socket                            |
+|     NCORE specifies how many cores store one orbital (NPAR=cpu/NCORE).      |
+|     This setting can greatly improve the performance of VASP for DFT.       |
+|     The default, NCORE=1 might be grossly inefficient on modern             |
+|     multi-core architectures or massively parallel machines. Do your        |
+|     own testing! More info at https://www.vasp.at/wiki/index.php/NCORE      |
+|     Unfortunately you need to use the default for GW and RPA                |
+|     calculations (for HF NCORE is supported but not extensively tested      |
+|     yet).                                                                   |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ -----------------------------------------------------------------------------
+|                                                                             |
+|               ----> ADVICE to this user running VASP <----                  |
+|                                                                             |
+|     You have a (more or less) 'large supercell' and for larger cells it     |
+|     might be more efficient to use real-space projection operators.         |
+|     Therefore, try LREAL= Auto in the INCAR file.                           |
+|     Mind: For very accurate calculation, you might also keep the            |
+|     reciprocal projection scheme (i.e. LREAL=.FALSE.).                      |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for Pade appr. of Perdew
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     The requested file  could not be found or opened for reading            |
+|     k-point information. Automatic k-point generation is used as a          |
+|     fallback, which may lead to unwanted results.                           |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ...
+ WAVECAR not read
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.204969346365E+04    0.20497E+04   -0.10131E+05 41472   0.949E+02
+DAV:   2    -0.272079498025E+03   -0.23218E+04   -0.21473E+04 41472   0.272E+02
+DAV:   3    -0.442895669348E+03   -0.17082E+03   -0.15638E+03 48384   0.905E+01
+DAV:   4    -0.448901115662E+03   -0.60054E+01   -0.59572E+01 49920   0.167E+01
+DAV:   5    -0.449091665879E+03   -0.19055E+00   -0.19045E+00 51888   0.255E+00    0.849E+01
+DAV:   6    -0.558510229163E+03   -0.10942E+03   -0.77387E+02 55200   0.144E+02    0.179E+02
+DAV:   7    -0.453415511289E+03    0.10509E+03   -0.49523E+02 49488   0.147E+02    0.106E+02
+DAV:   8    -0.425665785545E+03    0.27750E+02   -0.18832E+02 59952   0.110E+02    0.949E+01
+DAV:   9    -0.406554039870E+03    0.19112E+02   -0.16243E+02 57408   0.721E+01    0.669E+01
+DAV:  10    -0.395167095271E+03    0.11387E+02   -0.60889E+01 58608   0.564E+01    0.549E+01
+DAV:  11    -0.387292799031E+03    0.78743E+01   -0.35614E+01 62304   0.382E+01    0.380E+01
+DAV:  12    -0.389056024233E+03   -0.17632E+01   -0.39019E+01 51840   0.260E+01    0.349E+01
+DAV:  13    -0.383911833983E+03    0.51442E+01   -0.58238E+00 52752   0.200E+01    0.171E+01
+DAV:  14    -0.384588976084E+03   -0.67714E+00   -0.29952E+00 64080   0.107E+01    0.169E+01
+DAV:  15    -0.384426472751E+03    0.16250E+00   -0.12005E+00 58128   0.671E+00    0.127E+01
+DAV:  16    -0.385439085355E+03   -0.10126E+01   -0.13634E+00 57024   0.776E+00    0.155E+01
+DAV:  17    -0.385576933745E+03   -0.13785E+00   -0.15108E+00 63120   0.804E+00    0.982E+00
+DAV:  18    -0.386248791442E+03   -0.67186E+00   -0.16376E+00 60624   0.834E+00    0.118E+01
+DAV:  19    -0.386224995231E+03    0.23796E-01   -0.19842E+00 62928   0.804E+00    0.748E+00
+DAV:  20    -0.386218621046E+03    0.63742E-02   -0.14680E+00 60048   0.726E+00    0.625E+00
+DAV:  21    -0.386213105959E+03    0.55151E-02   -0.81148E-01 61872   0.470E+00    0.521E+00
+DAV:  22    -0.386124510467E+03    0.88595E-01   -0.35184E-01 55152   0.383E+00    0.271E+00
+DAV:  23    -0.386189346979E+03   -0.64837E-01   -0.17150E-01 60624   0.284E+00    0.361E+00
+DAV:  24    -0.386142004330E+03    0.47343E-01   -0.14035E-01 53616   0.269E+00    0.143E+00
+DAV:  25    -0.386170398495E+03   -0.28394E-01   -0.90820E-02 63648   0.189E+00    0.253E+00
+DAV:  26    -0.386143886064E+03    0.26512E-01   -0.68727E-02 53328   0.178E+00    0.865E-01
+DAV:  27    -0.386151410904E+03   -0.75248E-02   -0.28762E-02 64368   0.113E+00    0.134E+00
+DAV:  28    -0.386144513961E+03    0.68969E-02   -0.17451E-02 52368   0.954E-01    0.437E-01
+DAV:  29    -0.386145534937E+03   -0.10210E-02   -0.54818E-03 65616   0.487E-01    0.539E-01
+DAV:  30    -0.386144812123E+03    0.72281E-03   -0.28330E-03 54624   0.372E-01    0.277E-01
+DAV:  31    -0.386145124896E+03   -0.31277E-03   -0.14189E-03 58944   0.257E-01    0.314E-01
+DAV:  32    -0.386145110681E+03    0.14215E-04   -0.12664E-03 66144   0.224E-01    0.209E-01
+DAV:  33    -0.386145135528E+03   -0.24847E-04   -0.57707E-04 65472   0.145E-01    0.186E-01
+DAV:  34    -0.386145268112E+03   -0.13258E-03   -0.67267E-04 65856   0.139E-01    0.170E-01
+DAV:  35    -0.386145283578E+03   -0.15466E-04   -0.32557E-04 65664   0.113E-01    0.136E-01
+DAV:  36    -0.386145457524E+03   -0.17395E-03   -0.68586E-04 67056   0.128E-01    0.129E-01
+DAV:  37    -0.386145481243E+03   -0.23719E-04   -0.22523E-04 65664   0.923E-02    0.880E-02
+DAV:  38    -0.386145584044E+03   -0.10280E-03   -0.56009E-04 67200   0.111E-01    0.906E-02
+DAV:  39    -0.386145583555E+03    0.48830E-06   -0.14459E-04 65712   0.725E-02    0.490E-02
+DAV:  40    -0.386145618673E+03   -0.35117E-04   -0.18905E-04 66864   0.634E-02    0.619E-02
+DAV:  41    -0.386145612622E+03    0.60507E-05   -0.49988E-05 65616   0.452E-02    0.293E-02
+DAV:  42    -0.386145620559E+03   -0.79373E-05   -0.47817E-05 66288   0.328E-02    0.318E-02
+DAV:  43    -0.386145618767E+03    0.17923E-05   -0.13513E-05 58512   0.253E-02    0.168E-02
+DAV:  44    -0.386145620443E+03   -0.16759E-05   -0.94714E-06 39504   0.166E-02    0.171E-02
+DAV:  45    -0.386145619666E+03    0.77672E-06   -0.30985E-06 34848   0.130E-02
+   1 F= -.38614562E+03 E0= -.38611814E+03  d E =-.549510E-01  mag=    62.0577
+ writing wavefunctions
