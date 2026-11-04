@@ -14,12 +14,12 @@ import shutil  # Critical for copying milestones out of the workspace
 import functions as f
 
 #epoch_values = [1,2]
-epoch_values = list(range(0, 1001, 20))
+epoch_values = list(range(20, 501, 20))
 
 # nombres de los modelos a usar
-models = ['model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
-          'model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_345/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_345.model',
-          'model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_567/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_567.model']
+models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
+          '../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_345/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_345.model',
+          '../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e_567/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10_567.model']
 
 for epochs in epoch_values:
     ## ------------------------------------------------------------------
@@ -28,6 +28,7 @@ for epochs in epoch_values:
     model = models[0] # esto se edita
     model_idx = 1 # esto se edita 
     seed = 123 # esto se edita
+    stage = 'first'
     frozen_layers = 6
     device = 'cuda'
     model_id = f'model_{model_idx}_{frozen_layers}'
@@ -37,7 +38,7 @@ for epochs in epoch_values:
 
     # 1. Original evaluation paths (where files must end up)
     folder = f'{model_id}_{learning_rate}_{num_epoch}_{batch_size}'
-    path = f'AL_model/first_stage/{folder}'
+    path = f'AL_model/{stage}_stage/{folder}'
     os.makedirs(path, exist_ok=True)
     os.makedirs(f'{path}/img_res', exist_ok=True)
     os.makedirs(f'{path}/test_res', exist_ok=True)
@@ -52,8 +53,8 @@ for epochs in epoch_values:
     final_eval_name = f'{model_id}_lr{learning_rate}_{num_epoch}_{batch_size}'
 
     #.   training and test files
-    train_file = f'AL_model/al_train_data_1.xyz'
-    test_file = f'AL_model/al_test_data_1.xyz'
+    train_file = f'al_train_data_1.xyz'
+    test_file = f'al_test_data_1.xyz'
 
     ## -------------------------------------------------------------------
     # Writing the yml file
@@ -79,7 +80,7 @@ for epochs in epoch_values:
         "seed": seed,
         "restart_latest": True,       # Forces optimizer recovery
     }
-    with open(f'AL_model/config_freeze.yml', 'w') as f_yml:
+    with open(f'config_freeze.yml', 'w') as f_yml:
         yaml.dump(config, f_yml, sort_keys=False)
 
     ## -------------------------------------------------------------------
@@ -96,7 +97,7 @@ for epochs in epoch_values:
         sys.argv = ['program', '--config', config_file_path]
         mace_run_train_main()
 
-    train_mace(f'AL_model/config_freeze.yml')
+    train_mace(f'config_freeze.yml')
 
     ## -------------------------------------------------------------------
     # Extraction step
