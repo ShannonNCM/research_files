@@ -13,6 +13,7 @@ import re
 import shutil  # Critical for copying milestones out of the workspace
 import functions as f
 
+#epoch_values = [1,2]
 epoch_values = list(range(0, 1001, 20))
 
 # nombres de los modelos a usar
