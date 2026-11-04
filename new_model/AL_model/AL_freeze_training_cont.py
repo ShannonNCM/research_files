@@ -14,7 +14,7 @@ import shutil  # Critical for copying milestones out of the workspace
 import functions as f
 
 #epoch_values = [1,2]
-epoch_values = list(range(20, 501, 20))
+epoch_values = list(range(20, 101, 20))
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
@@ -38,7 +38,7 @@ for epochs in epoch_values:
 
     # 1. Original evaluation paths (where files must end up)
     folder = f'{model_id}_{learning_rate}_{num_epoch}_{batch_size}'
-    path = f'AL_model/{stage}_stage/{folder}'
+    path = f'AL_model/{stage}_stage/{model_id}/{folder}'
     os.makedirs(path, exist_ok=True)
     os.makedirs(f'{path}/img_res', exist_ok=True)
     os.makedirs(f'{path}/test_res', exist_ok=True)
