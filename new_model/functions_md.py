@@ -9,6 +9,7 @@ import os
 import sys
 import re
 import glob
+import random
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 #ase libraries
 from ase.io import read, write, iread
@@ -152,6 +153,44 @@ def vasp_mace_rmse(df):
     res_f = pd.DataFrame({'Model': ['mace1', 'mace2', 'mace3'], 'rmse_f_meV/angs': [mace1_f_rmse_atom, mace2_f_rmse_atom, mace3_f_rmse_atom]})
 
     return res_e, res_f
+
+
+##  ______________________________________________________________________________________________________________
+## FUNCION PARA EXPORTAR LOS DATOS A UN XYZ PARA PONERLOS EN EL TRAINING DATA PARA EL SIGUIENTE STEP DE ACTIVE LEARNING
+def write_outcar_xyz(outcar_files, batch):
+    for file in glob.glob(outcar_files):
+        atoms = read(file, index=-1)
+        #guardo las propiedades de referencia que me interesan
+        energy = atoms.get_potential_energy()
+        forces = atoms.get_forces()
+        structure = atoms.get_chemical_formula()
+        #se cambia el ase calculator para que pueda usar los valores que guarde
+        atoms.calc = None
+        #removing all the extra data
+        for key in list(atoms.arrays):
+            if key not in ['numbers', 'positions']:
+                del atoms.arrays[key]
+
+        atoms.info.clear()
+
+        #colocando la info que si necesito
+        atoms.arrays['REF_forces'] = forces
+        atoms.info['REF_energy'] = energy
+        atoms.info['config_type'] = structure
+        #escribo el archivo
+        write(f'MD_res/{batch}_batch/vasp_res/AL_{batch}_batch.xyz', atoms, append=True, format='extxyz')
+
+
+def split_data(al_dataset, batch):
+    db = read(al_dataset, ':')
+    structures = [atoms for atoms in db]
+    random.seed(42)
+    random.shuffle(structures)
+    split1 = int(0.8*len(structures))
+    train_db = structures[:split1]
+    test_db = structures[split1:]
+    write(f'MD_res/{batch}_batch/vasp_res/AL_{batch}_batch_train.xyz', train_db)
+    write(f'MD_res/{batch}_batch/vasp_res/AL_{batch}_batch_test.xyz', test_db)
 
 ##  ______________________________________________________________________________________________________________
 ##  Funciones que use para poder revisar el comportamiento de la temperatura a la hora de hacer los calculos de MD
