@@ -13,8 +13,8 @@ import re
 import shutil  # Critical for copying milestones out of the workspace
 import functions as f
 
-epoch_values = [1,3]
-#epoch_values = list(range(20, 101, 20))
+#epoch_values = [1,3]
+epoch_values = list(range(20, 101, 20))
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
@@ -29,7 +29,7 @@ for epochs in epoch_values:
     model_idx = 1 # esto se edita 
     seed = 123 # esto se edita
     stage = 'first'
-    frozen_layers = 6
+    frozen_layers = 4
     device = 'cuda'
     model_id = f'model_{model_idx}_{frozen_layers}'
     learning_rate = 1e-4
