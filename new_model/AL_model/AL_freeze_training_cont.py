@@ -135,7 +135,7 @@ for epochs in epoch_values:
                 data.append(json.loads(line))
             except json.JSONDecodeError:
                 continue
-
+                
     ## -------------------------------------------------------------------
     # Plotting the results
     ## -------------------------------------------------------------------
