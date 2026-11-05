@@ -11,6 +11,7 @@ import os
 import sys
 import re
 import shutil  # Critical for copying milestones out of the workspace
+import glob
 import functions as f
 
 #epoch_values = [1,3]
@@ -29,7 +30,7 @@ for epochs in epoch_values:
     model_idx = 1 # esto se edita 
     seed = 123 # esto se edita
     stage = 'first'
-    frozen_layers = 4
+    frozen_layers = 6
     device = 'cuda'
     model_id = f'model_{model_idx}_{frozen_layers}'
     learning_rate = 1e-4
@@ -118,11 +119,11 @@ for epochs in epoch_values:
         shutil.copy(shared_compiled_model, target_compiled_model)
 
     # 3. Backup the full uncompiled checkpoint for the specific milestone
-    #os.makedirs(f'{path}/checkpoints', exist_ok=True)
-    #shared_epoch_checkpoint = f'{shared_path}/checkpoints/{mace_internal_name}_epoch-{num_epoch}.pt'
-    #target_epoch_checkpoint = f'{path}/checkpoints/{final_eval_name}_epoch-{num_epoch}.pt'
-    #if os.path.exists(shared_epoch_checkpoint):
-    #    shutil.copy(shared_epoch_checkpoint, target_epoch_checkpoint)
+    os.makedirs(f'{path}/checkpoints', exist_ok=True)
+    shared_epoch_checkpoint = glob.glob(f'{shared_path}/checkpoints/{mace_internal_name}_*.pt')
+    target_epoch_checkpoint = f'{path}/checkpoints/'
+    if os.path.exists(shared_epoch_checkpoint):
+        shutil.copy(shared_epoch_checkpoint, target_epoch_checkpoint)
 
     ## -------------------------------------------------------------------
     # Reading the information on the results file 
