@@ -15,7 +15,7 @@ import glob
 import functions as f
 
 #epoch_values = [1,3]
-epoch_values = list(range(20, 101, 20))
+epoch_values = list(range(20, 81, 20))
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
@@ -120,10 +120,10 @@ for epochs in epoch_values:
 
     # 3. Backup the full uncompiled checkpoint for the specific milestone
     os.makedirs(f'{path}/checkpoints', exist_ok=True)
-    shared_epoch_checkpoint = glob.glob(f'{shared_path}/checkpoints/{mace_internal_name}_*.pt')
+    shared_epoch_checkpoints = glob.glob(f'{shared_path}/checkpoints/{mace_internal_name}_*.pt')
     target_epoch_checkpoint = f'{path}/checkpoints/'
-    if os.path.exists(shared_epoch_checkpoint):
-        shutil.copy(shared_epoch_checkpoint, target_epoch_checkpoint)
+    for checkpoint in shared_epoch_checkpoints:
+        shutil.copy(checkpoint, target_epoch_checkpoint)
 
     ## -------------------------------------------------------------------
     # Reading the information on the results file 
