@@ -30,7 +30,7 @@ for epochs in epoch_values:
     model_idx = 1 # esto se edita 
     seed = 123 # esto se edita
     stage = 'first'
-    frozen_layers = 4
+    frozen_layers = 6
     device = 'cuda'
     model_id = f'model_{model_idx}_{frozen_layers}'
     learning_rate = 5e-5
