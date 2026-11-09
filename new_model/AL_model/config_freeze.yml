@@ -12,7 +12,7 @@ test_file: al_test_data_1.xyz
 energy_key: REF_energy
 forces_key: REF_forces
 batch_size: 10
-max_num_epochs: 60
+max_num_epochs: 80
 lr: 5.0e-05
 device: cuda
 seed: 123
