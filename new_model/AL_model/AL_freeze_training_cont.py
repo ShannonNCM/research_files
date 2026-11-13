@@ -15,7 +15,7 @@ import glob
 import functions as f
 
 #epoch_values = [1,3]
-epoch_values = list(range(160, 201, 20))
+epoch_values = list(range(20, 81, 20))
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
@@ -30,10 +30,13 @@ for epochs in epoch_values:
     model_idx = 1 # esto se edita 
     seed = 123 # esto se edita
     stage = 'first'
-    frozen_layers = 4
+    #frozen_layers = 4
+    soft_frozen_layers = 6
+    soft_factor = 0.1
     device = 'cuda'
-    model_id = f'model_{model_idx}_{frozen_layers}'
-    learning_rate = 1e-5
+    #model_id = f'model_{model_idx}_{frozen_layers}'
+    model_id = f'model_{model_idx}_soft_{soft_frozen_layers}_{soft_factor}'
+    learning_rate = 1e-4
     num_epoch = epochs
     batch_size = 10
 
@@ -63,7 +66,9 @@ for epochs in epoch_values:
     config = {
         'foundation_model': f'{model}',
         'multiheads_finetuning': False,
-        'freeze': frozen_layers,
+        #'freeze': frozen_layers,
+        'soft_freeze': soft_frozen_layers,
+        'soft_freeze_factor': soft_factor,
         "name": mace_internal_name,   # Stays constant
         "model_dir": shared_path,     # Stays constant
         "log_dir": f"{shared_path}/log",      
