@@ -36,7 +36,7 @@ for epochs in epoch_values:
     device = 'cuda'
     #model_id = f'model_{model_idx}_{frozen_layers}'
     model_id = f'model_{model_idx}_soft_{soft_frozen_layers}_{soft_factor}'
-    learning_rate = 5e-5
+    learning_rate = 1e-5
     num_epoch = epochs
     batch_size = 10
 

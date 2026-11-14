@@ -2,11 +2,11 @@ foundation_model: ../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_
 multiheads_finetuning: false
 soft_freeze: 4
 soft_freeze_factor: 0.1
-name: model_1_soft_4_0.1_lr5e-05_continuous_10
-model_dir: AL_model/first_stage/model_1_soft_4_0.1_5e-05_continuous_10
-log_dir: AL_model/first_stage/model_1_soft_4_0.1_5e-05_continuous_10/log
-checkpoints_dir: AL_model/first_stage/model_1_soft_4_0.1_5e-05_continuous_10/checkpoints
-results_dir: AL_model/first_stage/model_1_soft_4_0.1_5e-05_continuous_10/results
+name: model_1_soft_4_0.1_lr1e-05_continuous_10
+model_dir: AL_model/first_stage/model_1_soft_4_0.1_1e-05_continuous_10
+log_dir: AL_model/first_stage/model_1_soft_4_0.1_1e-05_continuous_10/log
+checkpoints_dir: AL_model/first_stage/model_1_soft_4_0.1_1e-05_continuous_10/checkpoints
+results_dir: AL_model/first_stage/model_1_soft_4_0.1_1e-05_continuous_10/results
 train_file: al_train_data_1.xyz
 valid_fraction: 0.1
 test_file: al_test_data_1.xyz
@@ -14,7 +14,7 @@ energy_key: REF_energy
 forces_key: REF_forces
 batch_size: 10
 max_num_epochs: 20
-lr: 5.0e-05
+lr: 1.0e-05
 device: cuda
 seed: 123
 restart_latest: true
