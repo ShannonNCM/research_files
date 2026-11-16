@@ -296,7 +296,7 @@ def read_excel(files, sheet):
 
         # model name
         #match_model = re.search(r'model_.*?_e_(.*?)_lr', name)
-        match_model = re.search(r'(model_[^/]+)/', file)
+        match_model = re.search(r'(model_[^/]+_lr[\d.eE+-]+)', name)
         #print('Match_model: ', match_model)
         if match_model:
             model_id = match_model.group(1)
