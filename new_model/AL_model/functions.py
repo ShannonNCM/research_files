@@ -290,12 +290,13 @@ def read_excel(files, sheet):
         #print('Name: ', name)
 
         #number of epochs
-        match = re.search(r'lr[\d.]+_(\d+)_', name)
+        match = re.search(r'lr[\d.eE+-]+_(\d+)_', name)
         if match:
             data['epochs'] = int(match.group(1))
 
         # model name
-        match_model = re.search(r'model_.*?_e_(.*?)_lr', name)
+        #match_model = re.search(r'model_.*?_e_(.*?)_lr', name)
+        match_model = re.search(r'(model_[^/]+)/', file)
         #print('Match_model: ', match_model)
         if match_model:
             model_id = match_model.group(1)
