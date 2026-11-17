@@ -17,6 +17,8 @@ from ase import Atoms
 from mace.calculators import MACECalculator
 from tqdm import tqdm
 import ast
+import ase
+from ase.geometry.rdf import get_rdf
 
 ##  Funciones que uso para poder extraer los percentiles para los calculos en VASP
 
@@ -209,3 +211,43 @@ def difference1(df,i):
         Max_spike = lambda x: x.abs().max()).reset_index()
     traj_summary['md_idx'] = i
     return traj_summary
+
+
+## ______________________________________________________________________________________________________________
+##  FUNCIONES PARA PODER VER LO DEL RDF Y ESAS COSAS
+## ______________________________________________________________________________________________________________
+
+def calc_rdf(traj_files, init_struct, structure):
+    intervals = {'300-575 K':(300,575), '1400-1600 K':(1400,1600), '2750-3000 K':(2750,3000)}
+    selected_frames = {name:[] for name in intervals}
+    #rdf parameters
+    r_max = 4.0
+    n_bins = 50
+
+    for file in glob.glob(traj_files):
+        frames = read(file, index=':')
+        for name, (T_min,T_max) in intervals.items():
+            selected = [atoms for atoms in frames if T_min <= atoms.info['temperature'] <= T_max]
+            selected_frames[name].extend(selected)
+
+    for name, selected in selected_frames.items():
+        print(name, len(selected))
+
+    for name, frames_in_interval in selected_frames.items():
+        rdf_list = []
+        distances = None
+        for atoms in frames_in_interval:
+            rdf, distances = get_rdf(atoms, rmax=r_max, nbins=n_bins)
+            rdf_list.append(rdf)
+        rdf_mean = np.mean(rdf_list, axis=0)
+
+        plt.plot(distances, rdf_mean, label=name)
+
+    intial_atoms = read(init_struct)
+    rdf_init, init_dist = get_rdf(intial_atoms, rmax=r_max, nbins=n_bins)
+
+    plt.plot(init_dist, rdf_init, label='Original structure', color='violet')
+    plt.xlabel(r'$r$ ($\mathrm{\AA}$)')
+    plt.ylabel(r'$g(r)$')
+    plt.legend()
+    plt.title(f'RDF for {structure}')
