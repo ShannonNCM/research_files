@@ -387,6 +387,47 @@ def plot_config_error(dfs, y, titles, error, model_names, tag):
     fig.suptitle(f'{error} for {tag} in (meV/atom)')
 
 
+##### esta es solo una funcion provisional
+def plot_global_error1(dfs,y_cols, df_labels, titles, tag):
+    filters = [f'test_{tag}', f'train_{tag}']
+    fig, axes = plt.subplots(1,len(filters), sharey=False)
+
+    if len(filters) == 1:
+        axes = [axes]
+
+    handles =[]
+    labels = []
+    markers = {'mae': 'd', 'rmse': 'o'}
+    #esto es lo que acabo de agregar
+    #colors = plt.cm.tab10.colors
+    colors = dict(zip(df_labels, ['blue', 'red', 'green', 'orange']))
+    #model_colors = {'scmace': 'blue', 'scmace_nofe8b4':'red', 'matpes':'green', 'matpes_nofe8b4': 'orange'}
+
+    for i, filter in enumerate(filters):
+        ax = axes[i]
+        for df, df_label in zip(dfs, df_labels):
+            df_f = df.query('error == @filter')
+            for y in y_cols:
+                label = f'{y}_{df_label}'
+                #color1 = colors[df_label % len(colors)]
+                color = colors.get(df_label)
+                #color = model_colors.get(df_label)
+                line = ax.scatter(df_f['epochs'], df_f[y], marker=markers.get(y,'o'), color=color, label=f'{y}_{df_label}', s=10)
+                if label not in labels:
+                    handles.append(line)
+                    labels.append(label)
+        ax.set_xlabel('Epochs')
+        ax.set_title(titles[i])
+        #ax.set_xlim(xmax=max)
+    
+    if tag == 'energy':
+        units = 'meV/atom'
+    elif tag == 'force': 
+        units = r'meV/$\AA$'
+    
+    fig.legend(handles, labels, bbox_to_anchor=(01.25,0.6), fontsize=7)
+    fig.suptitle(f'MAE and RMSE for {tag} in {units}')
+    plt.tight_layout()
 
 '''def plot_global_error(dfs,x,y_cols, df_labels, titles, tag):
     fig, axes = plt.subplots(1,len(dfs), sharey=True)
