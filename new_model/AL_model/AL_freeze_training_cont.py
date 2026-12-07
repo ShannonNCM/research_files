@@ -15,7 +15,7 @@ import glob
 import functions as f
 
 #epoch_values = [1,3]
-epoch_values = list(range(20, 101, 20))
+epoch_values = list(range(80, 101, 20))
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
@@ -26,9 +26,9 @@ for epochs in epoch_values:
     ## ------------------------------------------------------------------
     # variable setup ! siempe hay que revisarlo
     ## ------------------------------------------------------------------
-    model = models[2] # esto se edita
-    model_idx = 3 # esto se edita 
-    seed = 567 # esto se edita
+    model = models[0] # esto se edita
+    model_idx = 1 # esto se edita 
+    seed = 123 # esto se edita
     stage = 'first'
     #frozen_layers = 4
     soft_frozen_layers = 4
