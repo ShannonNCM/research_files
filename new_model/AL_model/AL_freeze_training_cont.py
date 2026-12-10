@@ -16,6 +16,12 @@ import functions as f
 
 #epoch_values = [1,3]
 epoch_values = list(range(80, 101, 20))
+#para correlo solo para un numbero de epochs en especifico:
+'''Model 1 revisar numbero de epochs
+   Model 2 
+   Model 3 '''
+epoch_values = 96
+
 
 # nombres de los modelos a usar
 models = ['../model_Fe_Si_B_260311/freeze_training/matpes_nofe8b4_freeze_6_0.0001_1000_10_rnd_e/model_rnd_e_matpes_nofe8b4_freeze_6_lr0.0001_1000_10.model',
