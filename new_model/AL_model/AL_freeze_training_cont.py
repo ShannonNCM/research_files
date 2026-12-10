@@ -15,12 +15,12 @@ import glob
 import functions as f
 
 #epoch_values = [1,3]
-epoch_values = list(range(80, 101, 20))
+#epoch_values = list(range(80, 101, 20))
 #para correlo solo para un numbero de epochs en especifico:
-'''Model 1 revisar numbero de epochs
-   Model 2 
-   Model 3 '''
-epoch_values = 96
+'''Model 1 93
+   Model 2 96
+   Model 3 85'''
+epoch_values = [85]
 
 
 # nombres de los modelos a usar
@@ -32,9 +32,9 @@ for epochs in epoch_values:
     ## ------------------------------------------------------------------
     # variable setup ! siempe hay que revisarlo
     ## ------------------------------------------------------------------
-    model = models[0] # esto se edita
-    model_idx = 1 # esto se edita 
-    seed = 123 # esto se edita
+    model = models[2] # esto se edita
+    model_idx = 3 # esto se edita 
+    seed = 567 # esto se edita
     stage = 'first'
     #frozen_layers = 4
     soft_frozen_layers = 4
