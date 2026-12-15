@@ -20,7 +20,9 @@ import functions as f #import functions used in this notebook
 
 #epoch_values = [1,2]
 epoch_values = list(range(40, 301, 20))
-lr_values = [1E-5, 5E-5, 5E-4, 1E-3] 
+lr_values = [1E-5, 5E-5, 5E-4, 1E-3]
+#para correlo solo para un numbero de epochs en especifico:
+#epoch_values = [85]
 
 for epochs in epoch_values:
     for lr in lr_values:
