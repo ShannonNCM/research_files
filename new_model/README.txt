@@ -1,5 +1,7 @@
 This folder contains three folders:
 
+    - "model_Fe_Si_B_260311": This folder contains the latest models trained with the "Fe_Si_B_260311" dataset.
+
     - "model": This folder contains the first runs of training a model using MACE with the dataset "251017_training_data.xyz".
                 "training_notebook" is a jupyter notebook used to perform the training and "funciones" is a .py file with the
                 functions used to plot results.
